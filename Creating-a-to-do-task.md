@@ -3,8 +3,7 @@
 This endpoint is for customer to create a new to-do, using to-do task, by doing a POST request via endpoint /api/v1/todo/add using a string parameter title and the authorization token generated in the login process as the Authentication header.
 
 ## Flow API
-![create-todo flow](https://ibb.co/GH6VDjX)
-![](https://ibb.co/GH6VDjX)
+![create-todo flow](https://i.ibb.co/Z2jhrC3/create-todo-1.jpg)
 ## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
