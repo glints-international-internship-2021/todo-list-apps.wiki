@@ -1,35 +1,46 @@
 
-## Customer - Create Task/To-do
+# Customer - Create Task/To-do
 This endpoint is for customer to create a new to-do, using to-do task, by doing a POST request via endpoint /api/v1/todo/add using a string parameter title and the authorization token generated in the login process as the Authentication header.
 
-### Flow API
-
-
-### Endpoint 
+## Flow API
+![create-todo flow](https://ibb.co/GH6VDjX)
+![](https://ibb.co/GH6VDjX)
+## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
 |-----------|-----------|-----------|---------------|
 |Create Task|POST|`/api/v1/todo/add`| to input a new task data as a new task in the list |
 
-### Authorization
+## Attributes Info
+|Attributes|Required|Data Type|Length|
+|----------|----------|----------|----------|
+|title|Yes|String|1-255|
+|image|No|String|1-255|
+
+## Authorization
 this endpoint uses token generated in verification process be it registration or login
 
-### CUrl
+## CUrl
 ````
-curl --location --request GET 'localhost:8081/api/user/login'
+curl --location --request POST 'localhost:8000/api/v1/todo/add
 ````
 
-### Request 
+## Request 
 ````
 {
-	"email":"email_1@gmail.com",
-	"password" : "password"
+	"title" : "New To-Do Task",
+	"Image" : "../image path"
 }
 ````
+## Header
+````
+{
+	"Authorization" : "Bearer generated-token123"
+}
+````
+## Response
 
-### Response
-
-#### code 201
+### code 201
 ````
 {
     "response": {
@@ -39,7 +50,7 @@ curl --location --request GET 'localhost:8081/api/user/login'
 }
 ````
 
-#### code 400
+### code 400
 ````
 {
     "status": "failed",
