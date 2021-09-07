@@ -72,7 +72,7 @@ This endpoint for admin only. When access this endpoint, you will get a list of 
 ## Endpoint
 |Command|Method|Routes|Description|
 |----------|----------|----------|----------|
-|List of Users|GET|`/v1/admin/users/{page}`|This endpoint for retrieve a list of users.
+|List of Users|GET|`/v1/admin/users?page={page}`|This endpoint for retrieve a list of users.
 
 ## Attributes Info
 |Attributes|Required|Data Type|Length|
@@ -84,13 +84,13 @@ This endpoint have an authorization. You need a bearer token to access this endp
 
 ## CUrl
 ````
-curl --location --request GET 'http://127.0.0.1:8000/api/v1/admin/users/3' \
+curl --location --request GET 'http://127.0.0.1:8000/api/v1/admin/users?page=2' \
 --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvYWRtaW5cL2xvZ2luIiwiaWF0IjoxNjMwOTEyNzk5LCJleHAiOjE2MzA5MTYzOTksIm5iZiI6MTYzMDkxMjc5OSwianRpIjoieHFLbjZhU0NaQTFKenF3VyIsInN1YiI6MSwicHJ2IjoiMjNiZDVjODk0OWY2MDBhZGIzOWU3MDFjNDAwODcyZGI3YTU5NzZmNyJ9.bzjlbwapr7esQoAyKuu3yh5d1y_yGvH92A7XbWVu2Iw'
 ````
 
 ## Request
 ````
-http://127.0.0.1:8000/api/v1/admin/users/2
+http://127.0.0.1:8000/api/v1/admin/users?page=2
 ````
 
 ## Response
