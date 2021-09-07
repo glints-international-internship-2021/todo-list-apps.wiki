@@ -18,6 +18,11 @@ This endpoint for login admin only. Use valid username and password to login.
 ## Authorization
 This endpoint didn't have any authorization.
 
+## CUrl
+````
+curl --location --request POST 'http://127.0.0.1:8000/api/v1/admin/login'
+````
+
 ## Request
 JSON below is only an example.
 ````
