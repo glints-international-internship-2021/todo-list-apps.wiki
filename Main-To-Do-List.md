@@ -21,7 +21,8 @@ this endpoint uses token generated in verification process be it registration or
 
 ## CUrl
 ````
-curl --location --request POST 'localhost:8000/api/v1/todo/add
+curl --location --request POST 'http://127.0.0.1:8000/api/v1/todo/add?title=saya akan melakukan tugas hari ini' \
+--header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzA5NzY0NjUsImV4cCI6MTYzMDk4MDA2NSwibmJmIjoxNjMwOTc2NDY1LCJqdGkiOiIxN3FYa21sbzNwR2E1M3NVIiwic3ViIjo0LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.4qnDpDLW_fMfmTp27-eX3IMOzFh-1lXeLJTbCN1nQmU'
 ````
 
 ## Request 
