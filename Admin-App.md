@@ -20,7 +20,12 @@ This endpoint didn't have any authorization.
 
 ## CUrl
 ````
-curl --location --request POST 'http://127.0.0.1:8000/api/v1/admin/login'
+curl --location --request POST 'http://127.0.0.1:8000/api/v1/admin/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "username": "admin",
+    "password": "admin123"
+}'
 ````
 
 ## Request
