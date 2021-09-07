@@ -32,10 +32,13 @@ No need for authorization.
 ## CUrl
 ````
 curl --location --request POST 'localhost:8000/api/v1/user/register' \
---form 'name="Sam"' \
---form 'email="youremail@gmail.com"' \
---form 'password="pass1234"' \
---form 'password_confirmation="pass1234"'
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "name": "Customer",
+    "email": "customer@gmail.com",
+    "password": "pass1234",
+    "password_confirmation": "pass1234"
+}'
 ````
 
 ## Request 
@@ -112,8 +115,11 @@ No need for authorization.
 ## CUrl
 ````
 curl --location --request POST 'localhost:8000/api/v1/user/login' \
---form 'email="{email}"' \
---form 'password="{password}"'
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "customer@gmail.com",
+    "password": "pass1234"
+}'
 ````
 
 ## Request 
