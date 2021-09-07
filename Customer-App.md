@@ -31,7 +31,7 @@ No need for authorization.
 
 ## CUrl
 ````
-curl --location --request POST 'localhost:8000/api/v1/user/login' \
+curl --location --request POST 'localhost:8000/api/v1/user/register' \
 --form 'name="Sam"' \
 --form 'email="youremail@gmail.com"' \
 --form 'password="pass1234"'
