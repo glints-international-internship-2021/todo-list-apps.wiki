@@ -34,8 +34,8 @@ No need for authorization.
 curl --location --request POST 'localhost:8000/api/v1/user/register' \
 --form 'name="Sam"' \
 --form 'email="youremail@gmail.com"' \
---form 'password="pass1234"'
---form 'password_confimation="pass1234"'
+--form 'password="pass1234"' \
+--form 'password_confirmation="pass1234"'
 ````
 
 ## Request 
