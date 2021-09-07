@@ -4,7 +4,7 @@ This endpoint is used for customer to **register for new credentials**. <br>
 Email should be **unique**, which means it is **not registered** yet in the system.
 
 ## Flow API
-![Customer Login](https://i.imgur.com/bYVOKnV.png)
+![Customer Register](https://i.imgur.com/uEP4uHn.png)
 
 ## Host
 
@@ -84,7 +84,7 @@ This endpoint is used for customer to log in. <br>
 Email and password has to be exist (already registered) and valid.
 
 ## Flow API
-in progress
+![Customer  Login](https://i.imgur.com/0EkmPCo.png)
 
 ## Host
 
