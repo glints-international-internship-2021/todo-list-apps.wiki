@@ -3,10 +3,10 @@
 This endpoint is used for customer to **register for new credentials**. <br>
 Email should be **unique**, which means it is **not registered** yet in the system.
 
-### Flow API
+## Flow API
 in progress
 
-### Host
+## Host
 
 |Environment	|Link|
 |-----------|-----------|
@@ -14,7 +14,7 @@ in progress
 | Staging | - |
 | Production | - |
 
-### Endpoint 
+## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
 |-----------|-----------|-----------|---------------|
@@ -26,10 +26,10 @@ in progress
 |Email|Yes|String|1-255|-|
 |Password|Yes|String|at least 8|Should contain both alphabet letters and numbers|
 
-### Authorization
+## Authorization
 No need for authorization.
 
-### CUrl
+## CUrl
 ````
 curl --location --request POST 'localhost:8000/api/v1/user/login' \
 --form 'name="Sam"' \
@@ -38,7 +38,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 --form 'password_confimation="pass1234"'
 ````
 
-### Request 
+## Request 
 ````
 {
 	"email":"youremail@gmail.com",
@@ -46,9 +46,9 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-### Response
+## Response
 
-#### code 201
+### code 201
 ````
 {
     "code": 201,
@@ -65,7 +65,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-#### code 400
+### code 400
 ````
 {
     "code": 400,
@@ -83,10 +83,10 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 This endpoint is used for customer to log in. <br>
 Email and password has to be exist (already registered) and valid.
 
-### Flow API
+## Flow API
 in progress
 
-### Host
+## Host
 
 |Environment	|Link|
 |-----------|-----------|
@@ -94,7 +94,7 @@ in progress
 | Staging | - |
 | Production | - |
 
-### Endpoint 
+## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
 |-----------|-----------|-----------|---------------|
@@ -106,17 +106,17 @@ in progress
 |Email|Yes|String|1-255|
 |Password|Yes|String|at least 8|
 
-### Authorization
+## Authorization
 No need for authorization.
 
-### CUrl
+## CUrl
 ````
 curl --location --request POST 'localhost:8000/api/v1/user/login' \
 --form 'email="{email}"' \
 --form 'password="{password}"'
 ````
 
-### Request 
+## Request 
 ````
 {
 	"email":"youremail@gmail.com",
@@ -124,9 +124,9 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-### Response
+## Response
 
-#### code 200
+### code 200
 ````
 {
     "code": 200,
@@ -138,7 +138,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-#### code 400
+### code 400
 ````
 {
     "code": 400,
@@ -147,7 +147,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-#### code 500
+### code 500
 ````
 {
     "code": 500
