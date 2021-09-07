@@ -1,5 +1,5 @@
 
-## Customer - Register
+# Customer - Register
 This endpoint is used for customer to **register for new credentials**. <br>
 Email should be **unique**, which means it is **not registered** yet in the system.
 
@@ -79,7 +79,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-## Customer - Login
+# Customer - Login
 This endpoint is used for customer to log in. <br>
 Email and password has to be exist (already registered) and valid.
 
