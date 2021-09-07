@@ -23,7 +23,7 @@ in progress
 ## Attributes Info
 |Attributes|Required|Data Type|Length|Constraints
 |----------|----------|----------|----------|----------|
-|Email|Yes|String|1-255|-|
+|Email|Yes|String|1-255|unique, not recorded yet in the database|
 |Password|Yes|String|at least 8|Should contain both alphabet letters and numbers|
 
 ## Authorization
