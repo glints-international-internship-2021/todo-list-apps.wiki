@@ -1,5 +1,85 @@
 
-## Customer - Login Customer
+## Customer - Register
+This endpoint is used for customer to **register for new credentials**. <br>
+Email should be **unique**, which means it is **not registered** yet in the system.
+
+### Flow API
+in progress
+
+### Host
+
+|Environment	|Link|
+|-----------|-----------|
+| Development | localhost:8000 |
+| Staging | - |
+| Production | - |
+
+### Endpoint 
+
+|Command	|Method		|Routes		|Description	|
+|-----------|-----------|-----------|---------------|
+|Customer Register|POST|`/api/v1/user/register`| This endpoint is used to create for new accounts/credentials in order to access authorized endpoints
+
+## Attributes Info
+|Attributes|Required|Data Type|Length|Constraints
+|----------|----------|----------|----------|----------|
+|Email|Yes|String|1-255|-|
+|Password|Yes|String|at least 8|Should contain both alphabet letters and numbers|
+
+### Authorization
+No need for authorization.
+
+### CUrl
+````
+curl --location --request POST 'localhost:8000/api/v1/user/login' \
+--form 'name="Sam"' \
+--form 'email="youremail@gmail.com"' \
+--form 'password="pass1234"'
+--form 'password_confimation="pass1234"'
+````
+
+### Request 
+````
+{
+	"email":"youremail@gmail.com",
+	"password" : "yourpassword"
+}
+````
+
+### Response
+
+#### code 201
+````
+{
+    "code": 201,
+    "status": "success",
+    "message": "registration process completed",
+    "user": {
+        "name": "Sam",
+        "email": "youremail@gmail.com",
+        "updated_at": "2021-09-07T08:03:00.000000Z",
+        "created_at": "2021-09-07T08:03:00.000000Z",
+        "id": 1
+    },
+    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9sb2NhbGhvc3Q6ODAwMFwvYXBpXC92MVwvdXNlclwvcmVnaXN0ZXIiLCJpYXQiOjE2MzEwMDE3ODAsImV4cCI6MTYzMTAwNTM4MCwibmJmIjoxNjMxMDAxNzgwLCJqdGkiOiJlaGpPcmZ0dXY2RGx0cjQ3Iiwic3ViIjo2LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.FTHWp1LvsShOmYDmE3qSXo9hb4TtIuziylX87Zqiiag"
+}
+````
+
+#### code 400
+````
+{
+    "code": 400,
+    "status": "failed",
+    "message": "failed to validate the email or password",
+    "error": {
+        "email": [
+            "The email has already been taken."
+        ]
+    }
+}
+````
+
+## Customer - Login
 This endpoint is used for customer to log in. <br>
 Email and password has to be exist (already registered) and valid.
 
