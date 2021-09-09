@@ -23,8 +23,8 @@ Email should be **unique**, which means it is **not registered** yet in the syst
 ## Attributes Info
 |Attributes|Required|Data Type|Length|Constraints
 |----------|----------|----------|----------|----------|
-|Email|Yes|String|1-255|unique, not recorded yet in the database|
-|Password|Yes|String|at least 8|Should contain both alphabet letters and numbers|
+|Email|Yes|String|1-255|Unique, not recorded yet in the database|
+|Password|Yes|String|at least 8|Should contain both letters and numbers|
 
 ## Authorization
 No need for authorization.
@@ -44,7 +44,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/register' \
 ## Request 
 ````
 {
-	"email":"youremail@gmail.com",
+	"email": "youremail@gmail.com",
 	"password" : "yourpassword"
 }
 ````
