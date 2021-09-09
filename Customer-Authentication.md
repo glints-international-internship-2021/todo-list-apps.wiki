@@ -12,7 +12,7 @@ Email should be **unique**, which means it is **not registered** yet in the syst
 |-----------|-----------|
 | Development | localhost:8000 |
 | Staging | - |
-| Production | - |
+| Production | https://todolist-nofshanwill.herokuapp.com/ |
 
 ## Endpoint 
 
