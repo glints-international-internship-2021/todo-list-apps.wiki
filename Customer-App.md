@@ -293,3 +293,116 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/verification?t
     "message": "verification failed, invalid token.",
 }
 ````
+
+# Customer - Reset Password
+This endpoint is used for the customer to reset their password (after forgot password request has been verified). <br>
+This endpoint will need old_password, new_password, and new_password_confirmation as keys in json data.
+
+## Flow API
+-
+
+## Host
+
+|Environment	|Link|
+|-----------|-----------|
+| Development | localhost:8000 |
+| Staging | - |
+| Production | - |
+
+## Endpoint 
+
+|Command	|Method		|Routes		|Description	|
+|-----------|-----------|-----------|---------------|
+|Customer Login|POST|`/api/v1/user/reset-password?token={token}`| This endpoint is used to reset customer's password after the request (forgot password) has been verified using a link with a token as a paremeter.
+
+## Attributes Info
+|Attributes|Required|Data Type|Length|Constraints
+|----------|----------|----------|----------|----------|
+|old_password|Yes|String|at least 8|-|
+|new_password|Yes|String|at least 8|Should contain both alphabet letters and numbers|
+|new_password_confirmation|Yes|String|at least 8|Should contain both alphabet letters and numbers|
+|token|No|String|1-255|-|
+
+## Authorization
+No need for authorization.
+
+## CUrl
+````
+curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password?token=d2lsbEBnbWFpbC5jb20yQlJwaXh0MVZnVzFqV1owcUZ6eHplcWhGRkhYb0d1VmdRN1VzczBNTnFIeDR5VnZDTjl0WTlsSXZRc0ZDaktXM09lYldldUlpSnQyOUNwMzZqYlpUblVJUjJnTTRNS2xrQ0Z4MFJidDhTbmM3RVRTeHp2VTdPOFJRODRaOU5hUUk=' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "old_password": "pass1234",
+    "new_password": "pass12342",
+    "new_password_confirmation": "pass12342"
+}'
+````
+
+## Request 
+````
+{
+    "old_password": "pass1234",
+    "new_password": "pass12342",
+    "new_password_confirmation": "pass12342"
+}
+````
+
+## Response
+
+### code 200
+````
+{
+    "code": 200,
+    "status": "success",
+    "message": "password has been reset"
+}
+````
+
+### code 400 - Password Validation Error
+````
+{
+    "code": 400,
+    "status": "failed",
+    "message": "failed to validate new password",
+    "error": {
+        "new_password": [
+            "The new password confirmation does not match."
+        ]
+    }
+}
+````
+
+### code 401 - Token is Already Expired
+````
+{
+    "code": 401,
+    "status": "failed",
+    "message": "reset password failed, token is already expired."
+}
+````
+
+### code 401 - Token is Already Used
+````
+{
+    "code": 401,
+    "status": "failed",
+    "message": "reset password failed, token is already used."
+}
+````
+
+### code 401 - Old Password is Invalid
+````
+{
+    "code": 401,
+    "status": "failed",
+    "message": "old password does not match with our database"
+}
+````
+
+### code 404 - Invalid Token
+````
+{
+    "code": 404
+    "status": "failed",
+    "message": "reset password failed, invalid token.",
+}
+````
