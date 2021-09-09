@@ -51,7 +51,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/register' \
 
 ## Response
 
-### code 201
+### code 201 - Registration Success
 ````
 {
     "code": 201,
@@ -68,7 +68,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/register' \
 }
 ````
 
-### code 400
+### code 400 - Email/Password Validation Error
 ````
 {
     "code": 400,
@@ -132,7 +132,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 
 ## Response
 
-### code 200
+### code 200 - Login Success
 ````
 {
     "code": 200,
@@ -144,7 +144,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-### code 400
+### code 400 - Email and Password do not Match
 ````
 {
     "code": 400,
@@ -153,7 +153,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
 }
 ````
 
-### code 500
+### code 500 - Unexpected Error
 ````
 {
     "code": 500
@@ -209,7 +209,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/forgot-password' \
 
 ## Response
 
-### code 200
+### code 200 - Reset Password Link Sent
 ````
 {
     "code": 200,
@@ -218,7 +218,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/forgot-password' \
 }
 ````
 
-### code 404
+### code 404 - Email does not Exist
 ````
 {
     "code": 404,
@@ -268,7 +268,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/verification?t
 
 ## Response
 
-### code 200
+### code 200 - Verification Success
 ````
 {
     "code": 200,
@@ -277,7 +277,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/verification?t
 }
 ````
 
-### code 401
+### code 401 - Token Expired
 ````
 {
     "code": 401,
@@ -286,7 +286,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/verification?t
 }
 ````
 
-### code 404
+### code 404 - Invalid Token
 ````
 {
     "code": 404
@@ -372,7 +372,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password
 }
 ````
 
-### code 401 - Token is Already Expired
+### code 401 - Token Already Expired
 ````
 {
     "code": 401,
@@ -381,7 +381,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password
 }
 ````
 
-### code 401 - Token is Already Used
+### code 401 - Token Already Used
 ````
 {
     "code": 401,
@@ -390,7 +390,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password
 }
 ````
 
-### code 401 - Old Password is Invalid
+### code 401 - Old Password Invalid
 ````
 {
     "code": 401,
@@ -450,7 +450,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/sign-out' \
 
 ## Response
 
-### code 200
+### code 200 - Sign Out Success
 ````
 {
     "code": 200,
@@ -459,14 +459,14 @@ curl --location --request POST 'localhost:8000/api/v1/user/sign-out' \
 }
 ````
 
-### code 400 - Token is Missing (in Authorization Header)
+### code 400 - Token Missing (in Authorization Header)
 ````
 {
     "status": "Authorization Token not Found",
 }
 ````
 
-### code 401 - Token is Expired
+### code 401 - Token Expired
 ````
 {
     "status": "Token is Expired",
