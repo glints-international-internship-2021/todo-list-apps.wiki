@@ -464,6 +464,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/sign-out' \
 {
     "status": "Authorization Token not Found",
 }
+````
 
 ### code 401 - Token is Expired
 ````
