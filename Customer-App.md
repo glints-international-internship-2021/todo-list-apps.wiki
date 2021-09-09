@@ -161,3 +161,67 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
     "message": "server could not process the request and create token",
 }
 ````
+# Customer - Forgot Password
+This endpoint is used for customer to request forgot password. <br>
+Email has to be exist (already registered) and valid.
+
+## Flow API
+-
+
+## Host
+
+|Environment	|Link|
+|-----------|-----------|
+| Development | localhost:8000 |
+| Staging | - |
+| Production | - |
+
+## Endpoint 
+
+|Command	|Method		|Routes		|Description	|
+|-----------|-----------|-----------|---------------|
+|Customer Login|POST|`/api/v1/user/forgot-password`| This endpoint is used to request for forgot password
+
+## Attributes Info
+|Attributes|Required|Data Type|Length|
+|----------|----------|----------|----------|
+|Email|Yes|String|1-255|
+
+## Authorization
+No need for authorization.
+
+## CUrl
+````
+curl --location --request POST 'localhost:8000/api/v1/user/forgot-password' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "email": "will@gmail.com"
+}'
+````
+
+## Request 
+````
+{
+    "email": "will@gmail.com"
+}
+````
+
+## Response
+
+### code 200
+````
+{
+    "code": 200,
+    "status": "success",
+    "message": "We have sent the reset password link to your email"
+}
+````
+
+### code 404
+````
+{
+    "code": 404,
+    "status": "failed",
+    "message": "Email does not exist in our database"
+}
+````
