@@ -471,6 +471,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/sign-out' \
 {
     "status": "Token is Expired",
 }
+````
 
 ### code 404 - Invalid Token
 ````
