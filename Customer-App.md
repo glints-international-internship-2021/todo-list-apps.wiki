@@ -44,8 +44,10 @@ curl --location --request POST 'localhost:8000/api/v1/user/register' \
 ## Request 
 ````
 {
-	"email": "youremail@gmail.com",
-	"password" : "yourpassword"
+    "name": "Customer",
+    "email": "customer@gmail.com",
+    "password": "pass1234",
+    "password_confirmation": "pass1234"
 }
 ````
 
