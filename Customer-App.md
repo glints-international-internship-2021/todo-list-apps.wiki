@@ -248,7 +248,7 @@ Token has to be included in the URL.
 
 |Command	|Method		|Routes		|Description	|
 |-----------|-----------|-----------|---------------|
-|Customer Login|POST|`/api/v1/user/verification?token={token}`| This endpoint is used to verify customer's forgot password request using a link with a token as a paremeter
+|Customer Login|POST|`/api/v1/user/verification?token={token}`| This endpoint is used to verify customer's forgot password request using a link with a token as a parameter
 
 ## Attributes Info
 |Attributes|Required|Data Type|Length|
