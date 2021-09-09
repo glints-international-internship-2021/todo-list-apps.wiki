@@ -225,3 +225,71 @@ curl --location --request POST 'localhost:8000/api/v1/user/forgot-password' \
     "message": "Email does not exist in our database"
 }
 ````
+
+# Customer - Forgot Password Verification
+This endpoint is used for customer to verify their forgot password request (using a link with a token on an email). <br>
+Token has to be included in the URL.
+
+## Flow API
+-
+
+## Host
+
+|Environment	|Link|
+|-----------|-----------|
+| Development | localhost:8000 |
+| Staging | - |
+| Production | - |
+
+## Endpoint 
+
+|Command	|Method		|Routes		|Description	|
+|-----------|-----------|-----------|---------------|
+|Customer Login|POST|`/api/v1/user/verification?token={token}`| This endpoint is used to verify customer's forgot password request using a link with a token as a paremeter
+
+## Attributes Info
+|Attributes|Required|Data Type|Length|
+|----------|----------|----------|----------|
+|token|No|String|1-255|
+
+## Authorization
+No need for authorization.
+
+## CUrl
+````
+curl --location --request POST 'http://localhost:8000/api/v1/user/verification?token=Y3VzdG9tZXJAZ21haWwuY29tMVRFUXRTR0VZaFlLNEoxcEtZc2htMGs2QjFaM1IxQ0s2OVUxRHdLSmJUUTNIcUhaTktManhqT084OEtVVDlPdjEyM2dHWFNDeVR3bGZLeGFFWlJWcDBydzJ0SlVRRFVpNVllNEZQczBma2Y5OU01ekVFRlFHclEwQ0FBU1kyUzRB'
+````
+
+## Request 
+````
+-
+````
+
+## Response
+
+### code 200
+````
+{
+    "code": 200,
+    "status": "success",
+    "message": "verification success"
+}
+````
+
+### code 401
+````
+{
+    "code": 401,
+    "status": "failed",
+    "message": "verification failed, token is already expired or used."
+}
+````
+
+### code 404
+````
+{
+    "code": 404
+    "status": "failed",
+    "message": "verification failed, invalid token.",
+}
+````
