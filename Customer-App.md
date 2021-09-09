@@ -161,6 +161,7 @@ curl --location --request POST 'localhost:8000/api/v1/user/login' \
     "message": "server could not process the request and create token",
 }
 ````
+
 # Customer - Forgot Password
 This endpoint is used for customer to request forgot password. <br>
 Email has to be exist (already registered) and valid.
@@ -253,7 +254,7 @@ Token has to be included in the URL.
 |token|No|String|1-255|
 
 ## Authorization
-No need for authorization.
+Token as a parameter in endpoint.
 
 ## CUrl
 ````
@@ -324,7 +325,7 @@ This endpoint will need old_password, new_password, and new_password_confirmatio
 |token|No|String|1-255|-|
 
 ## Authorization
-No need for authorization.
+Token as a parameter in endpoint.
 
 ## CUrl
 ````
@@ -348,7 +349,7 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password
 
 ## Response
 
-### code 200
+### code 200 - Password Reset Success
 ````
 {
     "code": 200,
@@ -404,5 +405,75 @@ curl --location --request POST 'http://localhost:8000/api/v1/user/reset-password
     "code": 404
     "status": "failed",
     "message": "reset password failed, invalid token.",
+}
+````
+
+# Customer - Sign Out
+This endpoint is used for customer to sign out. <br>
+This endpoint will need token from Authorization Header (Bearer) in order to invalidate customer's token.
+
+## Flow API
+-
+
+## Host
+
+|Environment	|Link|
+|-----------|-----------|
+| Development | localhost:8000 |
+| Staging | - |
+| Production | - |
+
+## Endpoint 
+
+|Command	|Method		|Routes		|Description	|
+|-----------|-----------|-----------|---------------|
+|Customer Login|POST|`/api/v1/user/sign-out`| This endpoint is used to sign out by invalidating token (Bearer) in Authorization header
+
+## Attributes Info
+|Attributes|Required|Data Type|Length|
+|----------|----------|----------|----------|
+|token|No|String|1-255|
+
+## Authorization
+Using Bearer token.
+
+## CUrl
+````
+curl --location --request POST 'localhost:8000/api/v1/user/sign-out' \
+--header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC9sb2NhbGhvc3Q6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzExODc0MDcsImV4cCI6MTYzMTIxNjIwNywibmJmIjoxNjMxMTg3NDA3LCJqdGkiOiJGSlVqNTEzZEJXUWZOSjZEIiwic3ViIjoyLCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.3A4ze4bzpR6tUSkhcPwBVRtbI2e4X_KSd92IlzLSQiY'
+````
+
+## Request 
+````
+-
+````
+
+## Response
+
+### code 200
+````
+{
+    "code": 200,
+    "status": "success",
+    "message": "you have successfully signed out"
+}
+````
+
+### code 400 - Token is Missing (in Authorization Header)
+````
+{
+    "status": "Authorization Token not Found",
+}
+
+### code 401 - Token is Expired
+````
+{
+    "status": "Token is Expired",
+}
+
+### code 404 - Invalid Token
+````
+{
+    "status": "Token is Invalid",
 }
 ````
