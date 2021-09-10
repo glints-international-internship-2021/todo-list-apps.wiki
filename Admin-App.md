@@ -67,7 +67,7 @@ JSON below is only an example.
 This endpoint for admin only. When access this endpoint, you will get a list of users.
 
 ## Flow API
-![List of Users](https://i.ibb.co/LSnG7cd/admin-list-users.jpg)
+![List of Users](https://i.ibb.co/tbW86Qk/admin-list-users-1.jpg)
 
 ## Endpoint
 |Command|Method|Routes|Description|
@@ -113,13 +113,6 @@ http://127.0.0.1:8000/api/v1/admin/users?page=2
 ````
 
 ### Status Code 400
-If the data didn't exist:
-````
-{
-    "status": "Failed",
-    "message": "Data not found."
-}
-````
 If the attribute "page" is null or 0 or not a numeric:
 ````
 {
