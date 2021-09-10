@@ -72,7 +72,7 @@ This endpoint for admin only. When access this endpoint, you will get a list of 
 ## Endpoint
 |Command|Method|Routes|Description|
 |----------|----------|----------|----------|
-|List of Users|GET|`/v1/admin/users?page={page}`|This endpoint for retrieve a list of users.
+|List of Users|GET|`/api/v1/admin/users?page={page}`|This endpoint for retrieve a list of users.
 
 ## Attributes Info
 |Attributes|Required|Data Type|Length|
