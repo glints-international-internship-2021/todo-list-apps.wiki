@@ -130,7 +130,7 @@ curl --location --request GET 'http://127.0.0.1:8000/api/v1/todo/list' \
 This endpoint is for customer to edit a to-do task, by doing a POST request via endpoint /api/v1/edit/delete/{id_todolist} This feature will update the updated_atattribute in tasks table. The Customer has to give the new title in title parameter
 
 ## Flow API
-![create-todo flow](https://i.ibb.co/Z2jhrC3/create-todo-1.jpg)
+![edit-todo flow](https://i.ibb.co/MkpzYKy/view-todo.jpg)
 ## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
