@@ -23,7 +23,8 @@ this endpoint uses token generated in verification process be it registration or
 ````
 curl --location --request POST 'http://127.0.0.1:8000/api/v1/todo/add?title=Task Title' \
 --header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzEzNjMxNjksImV4cCI6MTYzMTM5MTk2OSwibmJmIjoxNjMxMzYzMTY5LCJqdGkiOiJjeUI2Rm1TQUFqN051QnM5Iiwic3ViIjo5LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.4cSjO2uS2AcD9p7ouXymj5C-aqxieAhRMnuw4SmFdak' \
---form 'image=@"/C:/image-path/image.jpg"'````
+--form 'image=@"/C:/image-path/image.jpg"'
+````
 
 ## Request 
 ````
