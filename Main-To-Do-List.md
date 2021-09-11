@@ -141,20 +141,28 @@ This endpoint is for customer to edit a to-do task, by doing a POST request via 
 |Attributes|Required|Data Type|Length|
 |----------|----------|----------|----------|
 |title|Yes|String|1-255|
+|image|No|String|1-255|
 
 ## Authorization
 this endpoint uses token generated in verification process be it registration or login
 
 ## CUrl
 ````
-curl --location --request POST 'https://todolist-nofshanwill.herokuapp.com/api/v1/todo/edit/1?title=Update Documentation' \
---header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC90b2RvbGlzdC1ub2ZzaGFud2lsbC5oZXJva3VhcHAuY29tXC9hcGlcL3YxXC91c2VyXC9sb2dpbiIsImlhdCI6MTYzMTI1NjA1NCwiZXhwIjoxNjMxMjg0ODU0LCJuYmYiOjE2MzEyNTYwNTQsImp0aSI6IkdzR2U5cGVlems3eWN5RHAiLCJzdWIiOjMsInBydiI6IjE3NjIyYjNkMmNkZDgyYmE5MTMyMDNiMGJiMDk5YmRhZjAyNGRmNmQifQ.bOMJOZv6JLPvMm2yqIIO2eDWNyE7jUiTezKKEAJMq-A'
+curl --location --request POST 'http://127.0.0.1:8000/api/v1/todo/edit/70?title=New To-Do Task' \
+--header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzEzNjMxNjksImV4cCI6MTYzMTM5MTk2OSwibmJmIjoxNjMxMzYzMTY5LCJqdGkiOiJjeUI2Rm1TQUFqN051QnM5Iiwic3ViIjo5LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.4cSjO2uS2AcD9p7ouXymj5C-aqxieAhRMnuw4SmFdak' \
+--form 'image=@"/C:/image-path/image.jpg"'
 ````
 
 ## Request 
 ````
 {
 	"title" : "New To-Do Task",
+}
+````
+## Body
+````
+{
+	"Image" : "image=@"/C:/image-path/image.jpg"
 }
 ````
 ## Header
