@@ -3,7 +3,7 @@
 This endpoint is for customer to create a new to-do, using to-do task, by doing a POST request via endpoint /api/v1/todo/add using a string parameter title and the authorization token generated in the login process as the Authentication header.
 
 ## Flow API
-![create-todo flow](https://i.ibb.co/Z2jhrC3/create-todo-1.jpg)
+![create-todo flow](https://i.ibb.co/KbmNP0D/create-todo-2.jpg)
 ## Endpoint 
 
 |Command	|Method		|Routes		|Description	|
@@ -21,15 +21,21 @@ this endpoint uses token generated in verification process be it registration or
 
 ## CUrl
 ````
-curl --location --request POST 'http://127.0.0.1:8000/api/v1/todo/add?title=saya akan melakukan tugas hari ini' \
---header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzA5NzY0NjUsImV4cCI6MTYzMDk4MDA2NSwibmJmIjoxNjMwOTc2NDY1LCJqdGkiOiIxN3FYa21sbzNwR2E1M3NVIiwic3ViIjo0LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.4qnDpDLW_fMfmTp27-eX3IMOzFh-1lXeLJTbCN1nQmU'
-````
+curl --location --request POST 'http://127.0.0.1:8000/api/v1/todo/add?title=Task Title' \
+--header 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOlwvXC8xMjcuMC4wLjE6ODAwMFwvYXBpXC92MVwvdXNlclwvbG9naW4iLCJpYXQiOjE2MzEzNjMxNjksImV4cCI6MTYzMTM5MTk2OSwibmJmIjoxNjMxMzYzMTY5LCJqdGkiOiJjeUI2Rm1TQUFqN051QnM5Iiwic3ViIjo5LCJwcnYiOiIxNzYyMmIzZDJjZGQ4MmJhOTEzMjAzYjBiYjA5OWJkYWYwMjRkZjZkIn0.4cSjO2uS2AcD9p7ouXymj5C-aqxieAhRMnuw4SmFdak' \
+--form 'image=@"/C:/image-path/image.jpg"'````
 
 ## Request 
 ````
 {
 	"title" : "New To-Do Task",
 	"Image" : "../image path"
+}
+````
+## Body
+````
+{
+	"Image" : "image=@"/C:/image-path/image.jpg"
 }
 ````
 ## Header
@@ -167,7 +173,14 @@ curl --location --request POST 'https://todolist-nofshanwill.herokuapp.com/api/v
     },
 }
 ````
-
+### code 400
+````
+{
+    "status": "failed",
+    "message": "failed to upload image",
+    "error": "error message"
+}
+````
 ### code 403
 ````
 {
